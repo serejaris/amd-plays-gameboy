@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AMD Token Lab Plays Game Boy Pokemon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Press+Start+2P&family=Tiny5&display=swap" rel="stylesheet" />
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+  :root {
+    --bg: #0c0d0f;
+    --panel: #14161a;
+    --surface: #1b1e24;
+    --ink: #f1f3f5;
+    --muted: #8b93a1;
+    --red: #e5322d;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --dot: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 12px var(--red);
+  }
+  .brand h1 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .brand span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip {
+    background: var(--panel);
+    padding: 6px 10px;
+    border-radius: 7px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+  .chip.ok b { color: var(--green); }
+  .chip.acc b { color: var(--red); }
+
+  .layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 480px minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .stage-box {
+    position: relative;
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  #gb {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 680px;
+  }
+  .stage-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(0,0,0,0.28);
+  }
+  .stage-footer b { color: var(--ink); }
+
+  .hud {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 14px;
+    min-height: 0;
+  }
+  .card {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .label b { color: var(--ink); }
+
+  .brain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .goal-text {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .obs-text {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .decision-hero {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .btn-pill {
+    font-family: "Press Start 2P", monospace;
+    font-size: 16px;
+    background: var(--red);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 8px;
+  }
+  .conf-num {
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .conf-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .bars {
+    display: grid;
+    gap: 6px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 54px 1fr 48px;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-track {
+    height: 9px;
+    border-radius: 99px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: #475569;
+    transition: width 220ms ease;
+  }
+  .bar-row.top .bar-fill { background: var(--red); }
+  .bar-row.top .bar-name { color: var(--ink); font-weight: 700; }
+  .bar-name { color: var(--muted); }
+  .bar-pct { text-align: right; color: var(--muted); }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 290px;
+    overflow: hidden;
+  }
+  .log-item {
+    display: grid;
+    grid-template-columns: 42px 58px 54px 66px 1fr;
+    gap: 8px;
+    align-items: center;
+    background: var(--surface);
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .log-btn {
+    color: var(--red);
+    font-weight: 800;
+  }
+  .log-loc { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-dim { color: var(--muted); }
+
+  .wram-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .wram-pill {
+    background: var(--surface);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .wram-pill b { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="pulse"></div>
+      <div>
+        <h1>AMD Token Lab Plays Game Boy</h1>
+        <span>Multimodal SystemOne (/v1/systemone) + Open VLM Strategist · $0 on AMD Instinct GPUs</span>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip acc">System 1: <b id="m-s1">d3</b></div>
+      <div class="chip">System 2: <b id="m-s2">DeepSeek-V4.1-Flash</b></div>
+      <div class="chip ok">Steps: <b id="m-step">0</b></div>
+      <div class="chip">Latency: <b id="m-lat">0 ms</b></div>
+      <div class="chip ok">Token Lab Cost: <b id="m-pts">0.00000 pts</b></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="stage-box">
+      <div id="gb" role="img" aria-label="3D AMD Game Boy Color playing Pokemon"></div>
+      <div class="stage-footer">
+        <span>Map: <b id="w-map">Booting...</b></span>
+        <span>Pos: <b id="w-pos">0, 0</b></span>
+        <span>Party: <b id="w-party">0</b> · Badges: <b id="w-badges">0</b></span>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="brain-grid">
+        <div class="card">
+          <div class="label"><span>System 1 · Decision Model (/v1/systemone)</span><b id="s1-calls">0 calls · 0 out tok</b></div>
+          <div class="decision-hero">
+            <div class="btn-pill" id="last-btn">START</div>
+            <div>
+              <div class="conf-num" id="last-conf">0.0%</div>
+              <div class="conf-sub">calibrated choice probability</div>
+            </div>
+          </div>
+          <div class="bars" id="prob-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="label"><span>System 2 · Vision Strategist</span><b id="s2-lat">0 ms</b></div>
+          <div class="goal-text" id="cur-goal">Loading strategist goal...</div>
+          <div class="obs-text" id="cur-obs">Waiting for first Game Boy frame...</div>
+          <div class="wram-row">
+            <div class="wram-pill">Scene: <b id="w-scene">—</b></div>
+            <div class="wram-pill">Dialogue: <b id="w-dlg">no</b></div>
+            <div class="wram-pill">Input Tokens: <b id="m-tok">0</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label"><span>Live Decision Stream</span><span>api.tokenlab.amd.com/v1</span></div>
+        <div class="log-list" id="log-list"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  window.GAMEBOY = {
+    title: "AMD TOKEN LAB",
+    theme: "dark",
+    background: "#14161a",
+    accent: "#e5322d",
+    shell: { color: "#3b4252", clear: true },
+    label: "AMD TOKEN LAB",
+    brand: "MI300X",
+    wear: 0.25,
+    motion: false,
+    cartridge: { title: "POKEMON", subtitle: "AMD ROCM", color: "#c92a2a", ink: "#ffffff", out: 18 },
+    screen: { mode: "image", image: "/api/frame.png", fit: "cover" }
+  };
+</script>
+<script type="module" src="/gameboy.js"></script>
+<script>
+  const BUTTON_ORDER = ["A", "B", "UP", "DOWN", "LEFT", "RIGHT", "START"];
+  let lastStep = -1;
+
+  function renderBars(probs, chosen) {
+    const host = document.getElementById("prob-bars");
+    host.innerHTML = BUTTON_ORDER.map(btn => {
+      const p = Number((probs && probs[btn]) || 0);
+      const pct = (p * 100).toFixed(1);
+      const cls = btn === chosen ? "bar-row top" : "bar-row";
+      return `<div class="${cls}">
+        <span class="bar-name">${btn}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, p * 100)}%"></div></div>
+        <span class="bar-pct">${pct}%</span>
+      </div>`;
+    }).join("");
+  }
+
+  function renderLog(history) {
+    const host = document.getElementById("log-list");
+    const items = (history || []).slice().reverse().slice(0, 8);
+    host.innerHTML = items.map(it => `
+      <div class="log-item">
+        <span class="log-dim">#${String(it.step).padStart(2, "0")}</span>
+        <span class="log-btn">${it.button}</span>
+        <span>${(it.confidence * 100).toFixed(0)}%</span>
+        <span class="log-dim">${it.latency_ms} ms</span>
+        <span class="log-loc">${it.map_name} (${it.pos[0]},${it.pos[1]}) · ${it.scene}</span>
+      </div>
+    `).join("");
+  }
+
+  function paintFrame() {
+    const api = window.GAMEBOY_API;
+    if (!api || !api.screen || !api.screen.texture) return;
+    const img = new Image();
+    img.onload = () => {
+      const tex = api.screen.texture;
+      const cvs = tex.image;
+      const ctx = cvs.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+      tex.needsUpdate = true;
+    };
+    img.src = "/api/frame.png?t=" + Date.now();
+  }
+
+  async function poll() {
+    try {
+      const r = await fetch("/api/state", { cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      document.getElementById("m-s1").textContent = d.s1_model;
+      document.getElementById("m-s2").textContent = d.s2_model;
+      document.getElementById("m-step").textContent = d.step;
+      document.getElementById("m-lat").textContent = d.s1_latency_ms + " ms";
+      document.getElementById("m-pts").textContent = Number(d.total_points || 0).toFixed(5) + " pts";
+      document.getElementById("s1-calls").textContent = `${d.s1_calls} calls · 0 out tok`;
+      document.getElementById("s2-lat").textContent = d.s2_latency_ms ? `${d.s2_latency_ms} ms` : "ready";
+      document.getElementById("cur-goal").textContent = d.goal || "";
+      document.getElementById("cur-obs").textContent = d.observation || "";
+      document.getElementById("last-btn").textContent = d.last_button || "WAIT";
+      document.getElementById("last-conf").textContent = ((d.confidence || 0) * 100).toFixed(1) + "%";
+      document.getElementById("m-tok").textContent = (d.total_input_tokens || 0).toLocaleString();
+
+      const w = d.wram || {};
+      document.getElementById("w-map").textContent = w.map_name || "Boot";
+      document.getElementById("w-pos").textContent = w.pos ? `${w.pos[0]}, ${w.pos[1]}` : "0, 0";
+      document.getElementById("w-party").textContent = w.party_count ?? 0;
+      document.getElementById("w-badges").textContent = w.badges ?? 0;
+      document.getElementById("w-scene").textContent = w.scene || "—";
+      document.getElementById("w-dlg").textContent = w.dialogue_open ? "open" : "no";
+
+      renderBars(d.probabilities, d.last_button);
+      renderLog(d.history);
+      paintFrame();
+
+      if (d.step !== lastStep && d.last_button && window.GAMEBOY_API && window.GAMEBOY_API.buttons) {
+        const b = window.GAMEBOY_API.buttons[d.last_button];
+        if (b) b.until = performance.now() + 340;
+        lastStep = d.step;
+      }
+    } catch (e) {}
+  }
+
+  setInterval(poll, 700);
+  setTimeout(poll, 350);
+</script>
+</body>
+</html>

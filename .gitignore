@@ -1,0 +1,14 @@
+.env
+*.env
+*.gb
+*.gbc
+*.gba
+*.ram
+*.sav
+*.state
+*.gbstate
+runs/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

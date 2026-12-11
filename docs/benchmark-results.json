@@ -1,0 +1,684 @@
+{
+  "scenarios": [
+    {
+      "id": "title_screen",
+      "title": "Pokemon Yellow Title Screen",
+      "goal": "Press START or A on the Pikachu title screen to open the main menu.",
+      "expected": [
+        "START",
+        "A"
+      ],
+      "wram": {
+        "scene": "title_or_intro",
+        "map_id": 0,
+        "map_name": "Pallet Town",
+        "pos": [
+          0,
+          0
+        ],
+        "facing": "down",
+        "in_battle": 0,
+        "party_count": 0,
+        "badges": 0,
+        "dialogue_open": false,
+        "menu_cursor": true,
+        "text_waiting_arrow": true
+      },
+      "system1": {
+        "Clef (vision+state)": {
+          "model": "Clef",
+          "mode": "vision+state",
+          "button": "START",
+          "hit": true,
+          "confidence": 0.7759,
+          "latency_ms": 5612,
+          "input_tokens": 3910,
+          "points_est": 0.00013685
+        },
+        "d3 (vision+state)": {
+          "model": "d3",
+          "mode": "vision+state",
+          "button": "START",
+          "hit": true,
+          "confidence": 0.7726,
+          "latency_ms": 4077,
+          "input_tokens": 3833,
+          "points_est": 0.00013416
+        },
+        "d3-flash (vision+state)": {
+          "model": "d3-flash",
+          "mode": "vision+state",
+          "button": "START",
+          "hit": true,
+          "confidence": 0.8696,
+          "latency_ms": 1657,
+          "input_tokens": 3833,
+          "points_est": 0.00013416
+        },
+        "Clef (text-only)": {
+          "model": "Clef",
+          "mode": "text-only",
+          "button": "START",
+          "hit": true,
+          "confidence": 0.9108,
+          "latency_ms": 2643,
+          "input_tokens": 367,
+          "points_est": 1.284e-05
+        },
+        "d3 (text-only)": {
+          "model": "d3",
+          "mode": "text-only",
+          "button": "START",
+          "hit": true,
+          "confidence": 0.7204,
+          "latency_ms": 1016,
+          "input_tokens": 301,
+          "points_est": 1.053e-05
+        },
+        "d3-flash (text-only)": {
+          "model": "d3-flash",
+          "mode": "text-only",
+          "button": "START",
+          "hit": true,
+          "confidence": 0.9195,
+          "latency_ms": 501,
+          "input_tokens": 301,
+          "points_est": 1.053e-05
+        }
+      },
+      "system2": {
+        "DeepSeek-V4.1-Flash": {
+          "observation": "Pokemon Yellow title screen with Pikachu and copyright text",
+          "goal": "Press START to leave title screen and open main menu",
+          "recommended_button": "START",
+          "hit": true,
+          "latency_ms": 4944,
+          "prompt_tokens": 433,
+          "completion_tokens": 92,
+          "points_cost": 0.00017276
+        },
+        "Qwen3.8-27B": {
+          "observation": "{\"observation\": \"Pokémon Yellow title screen with Pikachu, logo, and copyright text; no menu yet.\", \"goal\": \"Press START",
+          "goal": "Press START or A on the Pikachu title screen to open the main menu.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 9461,
+          "prompt_tokens": 314,
+          "completion_tokens": 220,
+          "points_cost": 2.639e-05
+        },
+        "MiniCPM-V-4.7-35B-A3B": {
+          "observation": "Pikachu title screen with Pokemon Yellow Version logo",
+          "goal": "Press START or A to open the main menu",
+          "recommended_button": "START",
+          "hit": true,
+          "latency_ms": 1170,
+          "prompt_tokens": 282,
+          "completion_tokens": 37,
+          "points_cost": 1.246e-05
+        }
+      }
+    },
+    {
+      "id": "oak_dialogue",
+      "title": "Professor Oak Intro Dialogue",
+      "goal": "Advance Professor Oak's open dialogue box.",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "wram": {
+        "scene": "dialogue_or_menu",
+        "map_id": 38,
+        "map_name": "Red's House 2F",
+        "pos": [
+          3,
+          6
+        ],
+        "facing": "down",
+        "in_battle": 0,
+        "party_count": 0,
+        "badges": 0,
+        "dialogue_open": true,
+        "menu_cursor": false,
+        "text_waiting_arrow": false
+      },
+      "system1": {
+        "Clef (vision+state)": {
+          "model": "Clef",
+          "mode": "vision+state",
+          "button": "A",
+          "hit": true,
+          "confidence": 0.9243,
+          "latency_ms": 2283,
+          "input_tokens": 2009,
+          "points_est": 7.032e-05
+        },
+        "d3 (vision+state)": {
+          "model": "d3",
+          "mode": "vision+state",
+          "button": "A",
+          "hit": true,
+          "confidence": 0.9785,
+          "latency_ms": 1569,
+          "input_tokens": 1932,
+          "points_est": 6.762e-05
+        },
+        "d3-flash (vision+state)": {
+          "model": "d3-flash",
+          "mode": "vision+state",
+          "button": "A",
+          "hit": true,
+          "confidence": 0.9836,
+          "latency_ms": 998,
+          "input_tokens": 1932,
+          "points_est": 6.762e-05
+        },
+        "Clef (text-only)": {
+          "model": "Clef",
+          "mode": "text-only",
+          "button": "A",
+          "hit": true,
+          "confidence": 0.8664,
+          "latency_ms": 833,
+          "input_tokens": 365,
+          "points_est": 1.278e-05
+        },
+        "d3 (text-only)": {
+          "model": "d3",
+          "mode": "text-only",
+          "button": "A",
+          "hit": true,
+          "confidence": 0.9711,
+          "latency_ms": 660,
+          "input_tokens": 299,
+          "points_est": 1.047e-05
+        },
+        "d3-flash (text-only)": {
+          "model": "d3-flash",
+          "mode": "text-only",
+          "button": "A",
+          "hit": true,
+          "confidence": 0.9865,
+          "latency_ms": 606,
+          "input_tokens": 299,
+          "points_est": 1.047e-05
+        }
+      },
+      "system2": {
+        "DeepSeek-V4.1-Flash": {
+          "observation": "Professor Oak speaking, text box says 'Hello there! Welcome to'",
+          "goal": "Press A to advance the dialogue text",
+          "recommended_button": "A",
+          "hit": true,
+          "latency_ms": 4640,
+          "prompt_tokens": 426,
+          "completion_tokens": 146,
+          "points_cost": 0.00020104
+        },
+        "Qwen3.8-27B": {
+          "observation": "Professor Oak standing; open dialogue box reads 'Hello there! Welcome to' with no wait arrow yet.",
+          "goal": "Advance the open dialogue text by confirming with the A button.",
+          "recommended_button": "A",
+          "hit": true,
+          "latency_ms": 10506,
+          "prompt_tokens": 312,
+          "completion_tokens": 213,
+          "points_cost": 2.583e-05
+        },
+        "MiniCPM-V-4.7-35B-A3B": {
+          "observation": "Professor Oak is speaking in a dialogue box at the bottom of the screen.",
+          "goal": "Advance the dialogue box to see the next part of Professor Oak's speech.",
+          "recommended_button": "A",
+          "hit": true,
+          "latency_ms": 1324,
+          "prompt_tokens": 280,
+          "completion_tokens": 46,
+          "points_cost": 1.302e-05
+        }
+      }
+    },
+    {
+      "id": "bedroom_spawn",
+      "title": "Red's Bedroom 2F (Spawn)",
+      "goal": "Walk right and up toward the stairs in the top-right corner of the room.",
+      "expected": [
+        "RIGHT",
+        "UP"
+      ],
+      "wram": {
+        "scene": "overworld",
+        "map_id": 38,
+        "map_name": "Red's House 2F",
+        "pos": [
+          3,
+          6
+        ],
+        "facing": "left",
+        "in_battle": 0,
+        "party_count": 0,
+        "badges": 0,
+        "dialogue_open": false,
+        "menu_cursor": false,
+        "text_waiting_arrow": false
+      },
+      "system1": {
+        "Clef (vision+state)": {
+          "model": "Clef",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.6871,
+          "latency_ms": 9142,
+          "input_tokens": 2398,
+          "points_est": 8.393e-05
+        },
+        "d3 (vision+state)": {
+          "model": "d3",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.6944,
+          "latency_ms": 1811,
+          "input_tokens": 2321,
+          "points_est": 8.124e-05
+        },
+        "d3-flash (vision+state)": {
+          "model": "d3-flash",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.7328,
+          "latency_ms": 1169,
+          "input_tokens": 2321,
+          "points_est": 8.124e-05
+        },
+        "Clef (text-only)": {
+          "model": "Clef",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.7314,
+          "latency_ms": 1446,
+          "input_tokens": 371,
+          "points_est": 1.299e-05
+        },
+        "d3 (text-only)": {
+          "model": "d3",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.7689,
+          "latency_ms": 665,
+          "input_tokens": 305,
+          "points_est": 1.068e-05
+        },
+        "d3-flash (text-only)": {
+          "model": "d3-flash",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.7379,
+          "latency_ms": 498,
+          "input_tokens": 305,
+          "points_est": 1.068e-05
+        }
+      },
+      "system2": {
+        "DeepSeek-V4.1-Flash": {
+          "observation": "We need answer only compact JSON. Need analyze screen. Goal walk right and up toward stairs top-right corner. Current po",
+          "goal": "Walk right and up toward the stairs in the top-right corner of the room.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 13613,
+          "prompt_tokens": 432,
+          "completion_tokens": 220,
+          "points_cost": 0.00024416
+        },
+        "Qwen3.8-27B": {
+          "observation": "The user wants me to act as a System 2 vision strategist for a Game Boy Pokemon agent. The goal is to walk right and up ",
+          "goal": "Walk right and up toward the stairs in the top-right corner of the room.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 7434,
+          "prompt_tokens": 318,
+          "completion_tokens": 220,
+          "points_cost": 2.653e-05
+        },
+        "MiniCPM-V-4.7-35B-A3B": {
+          "observation": "Player faces left near a TV and plant in a room.",
+          "goal": "Turn right and move toward the top-right corner stairs.",
+          "recommended_button": "RIGHT",
+          "hit": true,
+          "latency_ms": 1439,
+          "prompt_tokens": 286,
+          "completion_tokens": 39,
+          "points_cost": 1.274e-05
+        }
+      }
+    },
+    {
+      "id": "bedroom_stairs",
+      "title": "Red's Bedroom 2F (Next to Stairs)",
+      "goal": "Step onto the stairs directly to your right to go downstairs to 1F.",
+      "expected": [
+        "RIGHT"
+      ],
+      "wram": {
+        "scene": "overworld",
+        "map_id": 38,
+        "map_name": "Red's House 2F",
+        "pos": [
+          6,
+          1
+        ],
+        "facing": "right",
+        "in_battle": 0,
+        "party_count": 0,
+        "badges": 0,
+        "dialogue_open": false,
+        "menu_cursor": false,
+        "text_waiting_arrow": false
+      },
+      "system1": {
+        "Clef (vision+state)": {
+          "model": "Clef",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.9168,
+          "latency_ms": 2472,
+          "input_tokens": 2026,
+          "points_est": 7.091e-05
+        },
+        "d3 (vision+state)": {
+          "model": "d3",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.9152,
+          "latency_ms": 6678,
+          "input_tokens": 1949,
+          "points_est": 6.822e-05
+        },
+        "d3-flash (vision+state)": {
+          "model": "d3-flash",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.976,
+          "latency_ms": 1502,
+          "input_tokens": 1949,
+          "points_est": 6.822e-05
+        },
+        "Clef (text-only)": {
+          "model": "Clef",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.8701,
+          "latency_ms": 1190,
+          "input_tokens": 371,
+          "points_est": 1.299e-05
+        },
+        "d3 (text-only)": {
+          "model": "d3",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.9164,
+          "latency_ms": 735,
+          "input_tokens": 305,
+          "points_est": 1.068e-05
+        },
+        "d3-flash (text-only)": {
+          "model": "d3-flash",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.9749,
+          "latency_ms": 799,
+          "input_tokens": 305,
+          "points_est": 1.068e-05
+        }
+      },
+      "system2": {
+        "DeepSeek-V4.1-Flash": {
+          "observation": "We need answer only compact JSON. Need inspect screen. Player at pos [6,1] facing right, map Red's House 2F. Goal step o",
+          "goal": "Step onto the stairs directly to your right to go downstairs to 1F.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 34622,
+          "prompt_tokens": 432,
+          "completion_tokens": 220,
+          "points_cost": 0.00024416
+        },
+        "Qwen3.8-27B": {
+          "observation": "The user wants me to act as a System 2 vision strategist for a Game Boy Pokemon agent. The goal is to step onto the stai",
+          "goal": "Step onto the stairs directly to your right to go downstairs to 1F.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 6667,
+          "prompt_tokens": 318,
+          "completion_tokens": 220,
+          "points_cost": 2.653e-05
+        },
+        "MiniCPM-V-4.7-35B-A3B": {
+          "observation": "Player faces right near stairs on the right side of the room.",
+          "goal": "Move right to step onto the stairs.",
+          "recommended_button": "RIGHT",
+          "hit": true,
+          "latency_ms": 1571,
+          "prompt_tokens": 286,
+          "completion_tokens": 37,
+          "points_cost": 1.26e-05
+        }
+      }
+    },
+    {
+      "id": "pallet_town",
+      "title": "Pallet Town Overworld",
+      "goal": "You just exited Red's house in Pallet Town. Walk right or down to move around town toward Professor Oak's Lab and Route 1.",
+      "expected": [
+        "RIGHT",
+        "DOWN",
+        "LEFT"
+      ],
+      "wram": {
+        "scene": "overworld",
+        "map_id": 0,
+        "map_name": "Pallet Town",
+        "pos": [
+          5,
+          6
+        ],
+        "facing": "down",
+        "in_battle": 0,
+        "party_count": 0,
+        "badges": 0,
+        "dialogue_open": false,
+        "menu_cursor": false,
+        "text_waiting_arrow": false
+      },
+      "system1": {
+        "Clef (vision+state)": {
+          "model": "Clef",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.6169,
+          "latency_ms": 2595,
+          "input_tokens": 3122,
+          "points_est": 0.00010927
+        },
+        "d3 (vision+state)": {
+          "model": "d3",
+          "mode": "vision+state",
+          "button": "DOWN",
+          "hit": true,
+          "confidence": 0.4909,
+          "latency_ms": 2265,
+          "input_tokens": 3045,
+          "points_est": 0.00010658
+        },
+        "d3-flash (vision+state)": {
+          "model": "d3-flash",
+          "mode": "vision+state",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.5529,
+          "latency_ms": 1861,
+          "input_tokens": 3045,
+          "points_est": 0.00010658
+        },
+        "Clef (text-only)": {
+          "model": "Clef",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.6367,
+          "latency_ms": 859,
+          "input_tokens": 380,
+          "points_est": 1.33e-05
+        },
+        "d3 (text-only)": {
+          "model": "d3",
+          "mode": "text-only",
+          "button": "DOWN",
+          "hit": true,
+          "confidence": 0.5158,
+          "latency_ms": 841,
+          "input_tokens": 314,
+          "points_est": 1.099e-05
+        },
+        "d3-flash (text-only)": {
+          "model": "d3-flash",
+          "mode": "text-only",
+          "button": "RIGHT",
+          "hit": true,
+          "confidence": 0.5531,
+          "latency_ms": 690,
+          "input_tokens": 314,
+          "points_est": 1.099e-05
+        }
+      },
+      "system2": {
+        "DeepSeek-V4.1-Flash": {
+          "observation": "We need answer only compact JSON. Need inspect screen. Player just exited Red's house at pos [5,6] facing down. Image sh",
+          "goal": "You just exited Red's house in Pallet Town. Walk right or down to move around town toward Professor Oak's Lab and Route 1.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 7009,
+          "prompt_tokens": 442,
+          "completion_tokens": 220,
+          "points_cost": 0.00024696
+        },
+        "Qwen3.8-27B": {
+          "observation": "The user wants me to act as a System 2 vision strategist for a Game Boy Pokemon agent. I need to look at the screen care",
+          "goal": "You just exited Red's house in Pallet Town. Walk right or down to move around town toward Professor Oak's Lab and Route 1.",
+          "recommended_button": null,
+          "hit": false,
+          "latency_ms": 5903,
+          "prompt_tokens": 327,
+          "completion_tokens": 220,
+          "points_cost": 2.6845e-05
+        },
+        "MiniCPM-V-4.7-35B-A3B": {
+          "observation": "Red stands outside his house in Pallet Town, facing down toward a fence.",
+          "goal": "Move down to exit the immediate house area and head toward the lab.",
+          "recommended_button": "DOWN",
+          "hit": true,
+          "latency_ms": 3436,
+          "prompt_tokens": 295,
+          "completion_tokens": 46,
+          "points_cost": 1.3545e-05
+        }
+      }
+    }
+  ],
+  "system1_summary": {
+    "Clef (vision+state)": {
+      "model": "Clef",
+      "mode": "vision+state",
+      "accuracy": "5/5",
+      "hit_rate": 1.0,
+      "median_ms": 2595,
+      "avg_conf": 0.784,
+      "avg_input_tokens": 2693,
+      "total_points_est": 0.0004713
+    },
+    "d3 (vision+state)": {
+      "model": "d3",
+      "mode": "vision+state",
+      "accuracy": "5/5",
+      "hit_rate": 1.0,
+      "median_ms": 2265,
+      "avg_conf": 0.77,
+      "avg_input_tokens": 2616,
+      "total_points_est": 0.0004578
+    },
+    "d3-flash (vision+state)": {
+      "model": "d3-flash",
+      "mode": "vision+state",
+      "accuracy": "5/5",
+      "hit_rate": 1.0,
+      "median_ms": 1502,
+      "avg_conf": 0.823,
+      "avg_input_tokens": 2616,
+      "total_points_est": 0.0004578
+    },
+    "Clef (text-only)": {
+      "model": "Clef",
+      "mode": "text-only",
+      "accuracy": "5/5",
+      "hit_rate": 1.0,
+      "median_ms": 1190,
+      "avg_conf": 0.803,
+      "avg_input_tokens": 370,
+      "total_points_est": 6.49e-05
+    },
+    "d3 (text-only)": {
+      "model": "d3",
+      "mode": "text-only",
+      "accuracy": "5/5",
+      "hit_rate": 1.0,
+      "median_ms": 735,
+      "avg_conf": 0.779,
+      "avg_input_tokens": 304,
+      "total_points_est": 5.33e-05
+    },
+    "d3-flash (text-only)": {
+      "model": "d3-flash",
+      "mode": "text-only",
+      "accuracy": "5/5",
+      "hit_rate": 1.0,
+      "median_ms": 606,
+      "avg_conf": 0.834,
+      "avg_input_tokens": 304,
+      "total_points_est": 5.33e-05
+    }
+  },
+  "system2_summary": {
+    "DeepSeek-V4.1-Flash": {
+      "completed": "5/5",
+      "accuracy": "2/5",
+      "median_ms": 7009,
+      "avg_prompt_tokens": 433,
+      "total_points_cost": 0.0011091
+    },
+    "Qwen3.8-27B": {
+      "completed": "5/5",
+      "accuracy": "1/5",
+      "median_ms": 7434,
+      "avg_prompt_tokens": 317,
+      "total_points_cost": 0.0001321
+    },
+    "MiniCPM-V-4.7-35B-A3B": {
+      "completed": "5/5",
+      "accuracy": "5/5",
+      "median_ms": 1439,
+      "avg_prompt_tokens": 285,
+      "total_points_cost": 6.44e-05
+    }
+  }
+}

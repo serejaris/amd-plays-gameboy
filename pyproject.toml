@@ -1,0 +1,23 @@
+[project]
+name = "amd-plays-gameboy"
+version = "0.1.0"
+description = "Autonomous Game Boy Pokemon agent powered by AMD Token Lab multimodal SystemOne decision models (Clef, d3, d3-flash) and open VLMs (DeepSeek-V4.1-Flash, Qwen3.8-27B, Gemma-4-31B-IT)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "pyboy>=2.4.0",
+  "pillow>=10.0.0",
+  "httpx>=0.27.0",
+]
+
+[project.scripts]
+amd-gameboy = "amd_gameboy.runner:main"
+amd-gameboy-bench = "amd_gameboy.benchmark:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatchling.build.targets.wheel]
+packages = ["src/amd_gameboy"]
